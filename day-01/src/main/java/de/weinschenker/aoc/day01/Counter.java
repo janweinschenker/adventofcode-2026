@@ -1,9 +1,9 @@
 package de.weinschenker.aoc.day01;
 
+import de.weinschenker.aoc.common.FileUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.*;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -42,7 +42,7 @@ public class Counter {
 
     @SuppressWarnings("java:S6204")
     private static List<Map.Entry<Integer, Long>> getSorted(String filePath) {
-        final List<Integer> numbers = Objects.requireNonNull(parseFile(filePath));
+        final List<Integer> numbers = Objects.requireNonNull(FileUtil.parseFile(filePath));
         final Map<Integer, Long> numbersFromFile = numbers.stream()
                 .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
 
@@ -51,21 +51,4 @@ public class Counter {
                 .collect(Collectors.toList());
     }
 
-    private static List<Integer> parseFile(final String filePath) {
-        try {
-            final ClassLoader classloader = Thread.currentThread().getContextClassLoader();
-            final InputStream is = Objects.requireNonNull(classloader.getResourceAsStream(filePath));
-            final BufferedReader br = new BufferedReader(new InputStreamReader(is));
-            String line;
-            final List<Integer> numbers = new ArrayList<>();
-            while ((line = br.readLine()) != null) {
-                numbers.add(Integer.parseInt(line));
-            }
-            br.close();
-            return numbers;
-        } catch (IOException e) {
-            LOG.error("Error reading file: {}", filePath, e);
-            return List.of();
-        }
-    }
 }

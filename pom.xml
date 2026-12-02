@@ -10,6 +10,8 @@
 
   <modules>
     <module>day-01</module>
+    <module>day-02</module>
+    <module>aoc-common</module>
   </modules>
 
   <name>adventofcode2026</name>
@@ -17,7 +19,11 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.release>17</maven.compiler.release>
+    <maven.compiler.release>25</maven.compiler.release>
+    <maven.compiler.source>25</maven.compiler.source>
+    <maven.compiler.target>25</maven.compiler.target>
+    <java.version>25</java.version>
+    <java.target>25</java.target>
     <log4j.version>2.26.1</log4j.version>
     <jackson.version>2.23.0</jackson.version>
   </properties>

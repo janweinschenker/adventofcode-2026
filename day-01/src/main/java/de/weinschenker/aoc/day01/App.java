@@ -1,6 +1,5 @@
-package de.weinschenker.aoc;
+package de.weinschenker.aoc.day01;
 
-import de.weinschenker.aoc.day01.Counter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
